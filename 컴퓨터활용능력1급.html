@@ -2333,7 +2333,84 @@ body.cloze-mode .reader-canvas td code.revealed {
   user-select: auto;
 }
 
-  </style>
+  
+/* === 3-Cert Study Hub Quick Switcher === */
+.cert-sw-wrap { position: relative; display: inline-flex; align-items: center; }
+.cert-sw-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 270px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 13px;
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  z-index: 1200;
+}
+.cert-sw-pop.hidden { display: none !important; }
+.cert-sw-hdr {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding: 4px 8px 6px 8px;
+  letter-spacing: 0.4px;
+}
+.cert-sw-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: background .15s;
+}
+.cert-sw-link:hover { background: var(--bg-surface); }
+.cert-sw-link.current {
+  background: var(--accent-soft);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  pointer-events: none;
+}
+.cert-sw-ic { font-size: 19px; flex-shrink: 0; }
+.cert-sw-meta { min-width: 0; flex: 1; }
+.cert-sw-name { font-size: 13px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+.cert-sw-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cert-sw-cur-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+}
+.sheet-cert-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 8px;
+  width: 100%;
+}
+.sheet-cert-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+}
+.sheet-cert-link.current {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+</style>
 </head>
 <body>
   <div id="read-progress"></div>
@@ -2363,6 +2440,7 @@ body.cloze-mode .reader-canvas td code.revealed {
     </nav>
 
     <div class="top-tools">
+      <div class="cert-sw-wrap"><button id="btn-cert-sw" class="tool-btn" type="button" aria-haspopup="true" aria-expanded="false" title="다른 자격증 단권노트로 전환">📚 과목전환 ▾</button><div id="cert-sw-pop" class="cert-sw-pop hidden" role="menu"><div class="cert-sw-hdr">📚 STUDY HUB · 자격증 단권노트</div><a class="cert-sw-link" href="./index.html"><span class="cert-sw-ic">🛡️</span><span class="cert-sw-meta"><span class="cert-sw-name">정보보안기사</span><span class="cert-sw-sub">필기 125제 · 실기 55제 · 10종 실습</span></span></a><a class="cert-sw-link" href="./%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EA%B8%B0%EC%82%AC.html"><span class="cert-sw-ic">💻</span><span class="cert-sw-meta"><span class="cert-sw-name">정보처리기사</span><span class="cert-sw-sub">2027 4과목 · 🐍 파이썬 0→100 · 235제</span></span></a><a class="cert-sw-link current" href="./%EC%BB%B4%ED%93%A8%ED%84%B0%ED%99%9C%EC%9A%A9%EB%8A%A5%EB%A0%A51%EA%B8%89.html"><span class="cert-sw-ic">📊</span><span class="cert-sw-meta"><span class="cert-sw-name">컴퓨터활용능력 1급<span class="cert-sw-cur-tag">현재</span></span><span class="cert-sw-sub">Office 2021 · 필기/실기 분리 · 186제</span></span></a></div></div>
       <button id="btn-search" class="tool-btn" title="전체 검색 (Ctrl+K)">🔍 검색 <kbd style="font-size:10px;opacity:.7;">Ctrl+K</kbd></button>
       <button id="btn-cloze" class="tool-btn" title="빈칸 가리기 암기 모드 (단축키 C)">🕶️ 암기모드</button>
       <button id="btn-review" class="tool-btn" title="왕초보 워밍업 접기/펼치기 (단축키 F)">⚡ 회독모드</button>
@@ -3987,6 +4065,10 @@ Me.RecordSource = "SELECT * FROM 학생 WHERE 성명 Like '*" &amp; txt이름 &a
           <button id="m-dday-save" type="button" class="btn btn-primary">적용</button>
           <button id="m-dday-clear" type="button" class="btn">초기화</button>
         </div>
+      </div>
+      <div class="sheet-row" style="flex-direction:column;align-items:stretch;">
+        <span class="sheet-row-lbl">📚 다른 자격증 단권노트로 전환</span>
+        <div class="sheet-cert-grid"><a class="sheet-cert-link" href="./index.html"><span>🛡️</span><span style="flex:1;">정보보안기사</span><span style="font-size:12px;color:var(--text-muted);">이동 →</span></a><a class="sheet-cert-link" href="./%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EA%B8%B0%EC%82%AC.html"><span>💻</span><span style="flex:1;">정보처리기사</span><span style="font-size:12px;color:var(--text-muted);">이동 →</span></a><a class="sheet-cert-link current" href="./%EC%BB%B4%ED%93%A8%ED%84%B0%ED%99%9C%EC%9A%A9%EB%8A%A5%EB%A0%A51%EA%B8%89.html"><span>📊</span><span style="flex:1;">컴퓨터활용능력 1급</span><span class="cert-sw-cur-tag">현재</span></a></div>
       </div>
     </div>
   </div>
@@ -6363,6 +6445,42 @@ Me.RecordSource = "SELECT * FROM 학생 WHERE 성명 Like '*" &amp; txt이름 &a
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* === 3-Cert Hub Quick Switcher Popover === */
+  (function initCertSwitcher() {
+    var btn = document.getElementById('btn-cert-sw');
+    var pop = document.getElementById('cert-sw-pop');
+    if (!btn || !pop) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = pop.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        var r = btn.getBoundingClientRect();
+        var popW = 270;
+        if (r.left + popW > window.innerWidth - 12) {
+          pop.style.left = 'auto';
+          pop.style.right = '0';
+        } else {
+          pop.style.left = '0';
+          pop.style.right = 'auto';
+        }
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!pop.classList.contains('hidden') && !pop.contains(e.target) && e.target !== btn) {
+        pop.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !pop.classList.contains('hidden')) {
+        pop.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+
 })();
 
   </script>
