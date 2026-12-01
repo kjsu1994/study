@@ -2049,6 +2049,19 @@ h2.sec-title {
     font-size: 11.5px;
   }
 
+  .quiz-q-hdr {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .quiz-q-hdr .q-tag {
+    margin-top: 0;
+    white-space: normal;
+  }
+  .quiz-q-hdr strong {
+    width: 100%;
+    line-height: 1.58;
+  }
   .quiz-choices li {
     padding: 12px 13px;
     min-height: 46px;
@@ -2077,14 +2090,45 @@ h2.sec-title {
     min-height: 38px;
   }
 
-  /* Search modal full-comfort mobile sheet */
+  /* Search modal full-comfort mobile sheet (zero horizontal overflow & keyboard-safe top alignment) */
   .modal-bg { padding: 10px; }
+  #search-modal-bg {
+    align-items: start;
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  }
   .search-modal {
-    max-height: 86dvh;
+    width: calc(100vw - 20px);
+    max-width: 100%;
+    min-width: 0;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px));
     border-radius: 14px;
   }
+  .search-input-bar {
+    padding: 11px 12px;
+    gap: 8px;
+    min-width: 0;
+  }
+  .search-input-bar input {
+    min-width: 0;
+    width: 100%;
+  }
+  #search-close-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .search-results {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
   .sr-item {
-    padding: 12px;
+    padding: 11px 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .sr-item > div {
+    flex-wrap: wrap;
+    min-width: 0;
   }
 }
 
