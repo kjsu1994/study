@@ -2568,6 +2568,385 @@ body.cloze-mode .reader-canvas td code.revealed {
   color: var(--accent-strong);
 }
 
+
+
+/* === TTS_HIGHLIGHTER_V1_CSS_START === */
+/* ==================== TTS AUDIOBOOK CONTROL PANEL ==================== */
+.tts-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.tts-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tts-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tts-badge-offline {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+}
+.tts-badge-online {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+.tts-main-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tts-play-btn {
+  background: linear-gradient(135deg, #059669, #0891b2);
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
+  transition: transform 0.14s, filter 0.14s;
+}
+.tts-play-btn:hover { filter: brightness(1.07); }
+.tts-play-btn.playing { background: linear-gradient(135deg, #d97706, #ea580c); box-shadow: 0 4px 14px rgba(217, 119, 6, 0.32); }
+
+.tts-status-bar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.tts-status-bar.active { display: flex; }
+.tts-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.tts-think-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.tts-think-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #059669, #06b6d4);
+  transition: width 0.12s linear;
+}
+
+.tts-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.tts-controls-grid.collapsed { display: none; }
+body.tts-active .workspace-container { padding-bottom: 92px; }
+.tts-ctrl-group { display: flex; flex-direction: column; gap: 5px; }
+.tts-ctrl-lbl { font-size: 11.5px; font-weight: 800; color: var(--text-muted); }
+.tts-chip-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.tts-chip {
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-sub);
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.tts-chip:hover { border-color: var(--accent); color: var(--accent-strong); }
+.tts-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.tts-voice-select {
+  width: 100%;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==================== FLOATING MINI AUDIOBOOK BAR ==================== */
+#tts-mini-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  z-index: 240;
+  width: min(620px, calc(100vw - 24px));
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 14px;
+  padding: 9px 12px;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42);
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+#tts-mini-bar.show { display: flex; animation: fadeIn 0.2s ease; }
+.tts-mini-info { flex: 1; min-width: 0; }
+.tts-mini-stage { font-size: 11px; font-weight: 800; color: #38bdf8; }
+.tts-mini-txt {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tts-mini-btns { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.tts-mini-btn {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tts-mini-btn:hover { background: rgba(56, 189, 248, 0.28); }
+
+/* ==================== 3-COLOR CONTEXT HIGHLIGHTER ==================== */
+mark.user-hl {
+  color: inherit;
+  padding: 1px 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: filter 0.14s, box-shadow 0.14s;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.user-hl:hover { filter: brightness(0.95); box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.22); }
+mark.user-hl.hl-yellow { background: rgba(250, 204, 21, 0.42); border-bottom: 2px solid rgba(202, 138, 4, 0.65); }
+mark.user-hl.hl-pink { background: rgba(251, 113, 133, 0.30); border-bottom: 2px solid rgba(225, 29, 72, 0.62); }
+mark.user-hl.hl-green { background: rgba(52, 211, 153, 0.30); border-bottom: 2px solid rgba(5, 150, 105, 0.62); }
+
+[data-theme="dark"] mark.user-hl.hl-yellow { background: rgba(250, 204, 21, 0.28); border-bottom-color: rgba(250, 204, 21, 0.72); }
+[data-theme="dark"] mark.user-hl.hl-pink { background: rgba(251, 113, 133, 0.28); border-bottom-color: rgba(251, 113, 133, 0.72); }
+[data-theme="dark"] mark.user-hl.hl-green { background: rgba(52, 211, 153, 0.26); border-bottom-color: rgba(52, 211, 153, 0.72); }
+
+/* Selection Floating Bar (PC above selection, Mobile docked above bottom nav) */
+#hl-sel-bar {
+  position: fixed;
+  z-index: 260;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+  white-space: nowrap;
+}
+#hl-sel-bar.show { display: inline-flex; animation: fadeIn 0.14s ease; }
+.hl-pick-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.12s;
+}
+.hl-pick-btn:hover { transform: scale(1.04); }
+.hl-pick-yellow { background: #fef08a; color: #713f12; }
+.hl-pick-pink { background: #fecdd3; color: #881337; }
+.hl-pick-green { background: #a7f3d0; color: #064e3b; }
+.hl-pick-cancel { background: rgba(255, 255, 255, 0.14); color: #e2e8f0; padding: 5px 8px; }
+
+/* One-Tap Sentence Pen Mode Banner */
+.hl-tap-banner {
+  position: sticky;
+  top: calc(var(--topbar-h, 58px) + 8px);
+  z-index: 41;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #713f12, #a16207);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(161, 98, 7, 0.28);
+}
+body.hl-tap-mode .hl-tap-banner { display: flex; }
+body.hl-tap-mode .reader-canvas p:hover,
+body.hl-tap-mode .reader-canvas li:hover,
+body.hl-tap-mode .reader-canvas td:hover {
+  outline: 1.5px dashed var(--amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+  cursor: crosshair;
+}
+
+/* Highlight Edit Popover */
+#hl-edit-pop {
+  position: fixed;
+  z-index: 390;
+  width: 290px;
+  max-width: calc(100vw - 24px);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--amber);
+  border-radius: 12px;
+  padding: 11px 12px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+}
+#hl-edit-pop.show { display: block; animation: fadeIn 0.14s ease; }
+#hl-edit-pop input[type="text"] {
+  width: 100%;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 12.5px;
+  margin-top: 7px;
+}
+
+/* Dashboard Highlight 5-Min Context Review Panel */
+.hl-group-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+.hl-group-hdr {
+  padding: 8px 13px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.hl-rev-item {
+  padding: 11px 13px;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hl-rev-item:last-child { border-bottom: none; }
+.hl-rev-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.hl-rev-sub {
+  font-weight: 800;
+  color: var(--text-sub);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.hl-rev-ctx {
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: var(--text-body);
+}
+.hl-rev-note {
+  font-size: 12px;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.hl-cloze-mask {
+  display: inline-block;
+  background: linear-gradient(135deg, #be123c, #e11d48);
+  color: transparent !important;
+  border-radius: 4px;
+  padding: 0 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s;
+  min-width: 36px;
+}
+.hl-cloze-mask.open {
+  background: var(--emerald-soft);
+  color: var(--emerald) !important;
+  font-weight: 800;
+  user-select: auto;
+}
+
+@media (max-width: 860px) {
+  #tts-mini-bar {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 16px);
+    padding: 8px 10px;
+  }
+  #hl-sel-bar.mobile-dock {
+    left: 50% !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+    width: calc(100vw - 18px);
+    justify-content: center;
+    border-radius: 14px;
+    padding: 8px 10px;
+  }
+  #tts-mini-bar.show ~ #hl-sel-bar.mobile-dock {
+    bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+/* === TTS_HIGHLIGHTER_V1_CSS_END === */
 </style>
 </head>
 <body>
@@ -4005,7 +4384,9 @@ print(c.calc())               # (10 * 2) + 5 = 25</code></pre>
     fontSize: 15,
     cloze: false,
     reviewMode: false,
-    labsDone: []
+    labsDone: [],
+    highlights: [],
+    ttsPrefs: { style: 'female', voiceURI: '', rate: 1.0, pauseSec: 2, loop: true, repeatBack: false, sleepMin: 0, wakeLock: false }
   };
 
   function loadState() {
@@ -6653,6 +7034,1622 @@ print(c.calc())               # (10 * 2) + 5 = 25</code></pre>
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+
+  
+  /* === TTS_HIGHLIGHTER_V1_JS_START === */
+  /* =========================================================================
+     MODULE A: OFFLINE-FIRST KOREAN TTS AUDIOBOOK ENGINE (FLASHCARDS & HIGHLIGHTS)
+     MODULE B: CONTEXT-PRESERVING 3-COLOR HIGHLIGHTER & 5-MIN CLOZE REVIEW
+     ========================================================================= */
+  var DEFAULT_TTS_PREFS = {
+    style: 'female',    // 'female' | 'male' | 'announcer' | 'night'
+    voiceURI: '',       // '' = auto style + offline-first
+    rate: 1.0,          // 0.8 ~ 1.6
+    pauseSec: 2,        // 1 | 2 | 3 | 5
+    loop: true,
+    repeatBack: false,
+    sleepMin: 0,        // 0 | 15 | 30
+    wakeLock: false
+  };
+
+  function ensureTtsHlState() {
+    if (!Array.isArray(state.highlights)) state.highlights = [];
+    state.ttsPrefs = Object.assign({}, DEFAULT_TTS_PREFS, state.ttsPrefs || {});
+  }
+  ensureTtsHlState();
+
+  /* -------------------- MODULE A: TTS AUDIOBOOK ENGINE -------------------- */
+  var ttsRuntime = {
+    playing: false,
+    paused: false,
+    mode: 'flash',      // 'flash' | 'highlights'
+    stage: 'idle',      // 'idle' | 'front' | 'think' | 'back' | 'hl'
+    hlQueue: [],
+    hlIdx: 0,
+    thinkTimer: null,
+    thinkTick: null,
+    watchdog: null,
+    sleepTimer: null,
+    sleepEndAt: 0,
+    wakeSentinel: null,
+    runId: 0,
+    voices: []
+  };
+
+  var TTS_STYLES = [
+    { id: 'female',    label: '👩 여성',     pitch: 1.05, rateMult: 1.00, gender: 'female' },
+    { id: 'male',      label: '👨 남성',     pitch: 0.78, rateMult: 0.96, gender: 'male' },
+    { id: 'announcer', label: '🎙️ 아나운서', pitch: 1.00, rateMult: 1.06, gender: 'any' },
+    { id: 'night',     label: '🌙 야간복습', pitch: 0.92, rateMult: 0.85, gender: 'female' }
+  ];
+
+  function detectVoiceGender(v) {
+    var n = ((v && v.name) || '').toLowerCase();
+    if (/injoon|hyunsu|minsu|bongjin|gookmin|eddy|reed|rocko|grandpa|male|남성/.test(n)) return 'male';
+    if (/heami|sunhi|yuna|sora|jiyeon|seoyeon|sandy|flo|shelley|female|여성/.test(n)) return 'female';
+    return 'neutral';
+  }
+
+  function refreshKoreanVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    var all = [];
+    try { all = window.speechSynthesis.getVoices() || []; } catch (e) { all = []; }
+    var ko = all.filter(function (v) {
+      return /^ko/i.test(v.lang || '') || /korean|한국/i.test(v.name || '');
+    });
+    // Offline local OS voices FIRST so airplane mode never picks a dead cloud voice!
+    ko.sort(function (a, b) {
+      var la = a.localService ? 0 : 1;
+      var lb = b.localService ? 0 : 1;
+      if (la !== lb) return la - lb;
+      return (a.name || '').localeCompare(b.name || '');
+    });
+    ttsRuntime.voices = ko;
+    return ko;
+  }
+
+  function pickVoiceAndParams() {
+    ensureTtsHlState();
+    var p = state.ttsPrefs;
+    var ko = ttsRuntime.voices.length ? ttsRuntime.voices : refreshKoreanVoices();
+    var styleObj = TTS_STYLES.filter(function (s) { return s.id === p.style; })[0] || TTS_STYLES[0];
+    var isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    var localKo = ko.filter(function (v) { return !!v.localService; });
+
+    var chosen = null;
+    var fellBackOffline = false;
+    if (p.voiceURI) {
+      chosen = ko.filter(function (v) { return v.voiceURI === p.voiceURI; })[0] || null;
+      if (chosen && isOffline && !chosen.localService && localKo.length) {
+        chosen = localKo[0];
+        fellBackOffline = true;
+      }
+    }
+    if (!chosen) {
+      var pool = localKo.length ? localKo : ko;
+      if (styleObj.gender !== 'any') {
+        chosen = pool.filter(function (v) { return detectVoiceGender(v) === styleObj.gender; })[0] || null;
+      }
+      if (!chosen && pool.length) chosen = pool[0];
+    }
+
+    var pitch = styleObj.pitch;
+    // If real native male voice matched for male style, keep natural pitch (0.96) instead of artificial shift
+    if (chosen && styleObj.gender === 'male' && detectVoiceGender(chosen) === 'male') {
+      pitch = 0.96;
+    }
+    var effRate = Math.max(0.6, Math.min(2.0, (p.rate || 1.0) * styleObj.rateMult));
+    return { voice: chosen, pitch: pitch, rate: effRate, fellBackOffline: fellBackOffline };
+  }
+
+  function normalizeForSpeech(text) {
+    var s = String(text || '');
+    // Strip emojis & pictographs so TTS won't read icon descriptions
+    try { s = s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' '); } catch (e) {}
+    s = s
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, ' 그리고 ')
+      .replace(/&lt;/g, ' 미만 ')
+      .replace(/&gt;/g, ' 초과 ')
+      .replace(/→/g, ' 에서 ')
+      .replace(/↔/g, ' 상호 ')
+      .replace(/!=/g, ' 같지 않다 ')
+      .replace(/>=/g, ' 이상 ')
+      .replace(/<=/g, ' 이하 ')
+      .replace(/\bvs\.?\b/gi, ' 대 ')
+      .replace(/×/g, ' 곱하기 ')
+      .replace(/·/g, ', ')
+      .replace(/\s+\/\s+/g, ', ')
+      .replace(/\n+/g, '. ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    return s;
+  }
+
+  function chunkSpeechText(text, maxLen) {
+    maxLen = maxLen || 115;
+    if (!text || text.length <= maxLen) return text ? [text] : [];
+    var parts = text.replace(/([.!?])\s+/g, '$1\n').replace(/,\s+/g, ',\n').split('\n');
+    var chunks = [];
+    var cur = '';
+    parts.forEach(function (part) {
+      if (!part) return;
+      if ((cur + ' ' + part).trim().length <= maxLen) {
+        cur = (cur ? cur + ' ' : '') + part;
+      } else {
+        if (cur) chunks.push(cur);
+        while (part.length > maxLen) {
+          chunks.push(part.slice(0, maxLen));
+          part = part.slice(maxLen);
+        }
+        cur = part;
+      }
+    });
+    if (cur) chunks.push(cur);
+    return chunks;
+  }
+
+  function clearTtsTimers() {
+    clearTimeout(ttsRuntime.thinkTimer);
+    clearInterval(ttsRuntime.thinkTick);
+    clearTimeout(ttsRuntime.watchdog);
+    ttsRuntime.thinkTimer = null;
+    ttsRuntime.thinkTick = null;
+    ttsRuntime.watchdog = null;
+  }
+
+  function releaseWakeLock() {
+    if (ttsRuntime.wakeSentinel) {
+      try { ttsRuntime.wakeSentinel.release(); } catch (e) {}
+      ttsRuntime.wakeSentinel = null;
+    }
+  }
+
+  function requestWakeLockIfEnabled() {
+    if (!state.ttsPrefs.wakeLock) { releaseWakeLock(); return; }
+    if (navigator.wakeLock && navigator.wakeLock.request) {
+      navigator.wakeLock.request('screen').then(function (sent) {
+        ttsRuntime.wakeSentinel = sent;
+      }).catch(function () {});
+    }
+  }
+
+  function updateMediaSession(title, artist) {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      if (typeof MediaMetadata !== 'undefined') {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: title || '오디오북 학습 중',
+          artist: artist || document.title,
+          album: '단권노트 오디오북 (TTS)'
+        });
+      }
+      navigator.mediaSession.playbackState = ttsRuntime.playing ? (ttsRuntime.paused ? 'paused' : 'playing') : 'none';
+      navigator.mediaSession.setActionHandler('play', function () { resumeTts(); });
+      navigator.mediaSession.setActionHandler('pause', function () { pauseTts(); });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { prevTtsItem(); });
+      navigator.mediaSession.setActionHandler('nexttrack', function () { nextTtsItem(); });
+    } catch (e) {}
+  }
+
+  function speakChunks(text, runId, onDone) {
+    if (!('speechSynthesis' in window)) {
+      showToast('이 브라우저는 음성 합성을 지원하지 않습니다.');
+      stopTts();
+      return;
+    }
+    var cleaned = normalizeForSpeech(text);
+    var chunks = chunkSpeechText(cleaned, 115);
+    if (!chunks.length) { onDone(); return; }
+
+    var cfg = pickVoiceAndParams();
+    if (cfg.fellBackOffline) {
+      showToast('✈️ 오프라인 감지 — 기기 내장 음성으로 자동 전환됨');
+    }
+
+    var idx = 0;
+    function speakOne() {
+      if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+      if (idx >= chunks.length) { onDone(); return; }
+      var chunk = chunks[idx++];
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+
+      var u = new SpeechSynthesisUtterance(chunk);
+      u.lang = (cfg.voice && cfg.voice.lang) || 'ko-KR';
+      if (cfg.voice) u.voice = cfg.voice;
+      u.rate = cfg.rate;
+      u.pitch = cfg.pitch;
+
+      var settled = false;
+      function finishChunk() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(ttsRuntime.watchdog);
+        if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+        speakOne();
+      }
+
+      u.onend = finishChunk;
+      u.onerror = function (ev) {
+        if (ev && ev.error === 'interrupted') return;
+        finishChunk();
+      };
+
+      // Chrome offline/15s watchdog fallback
+      var estMs = Math.max(4500, Math.round((chunk.length * 165) / Math.max(0.6, cfg.rate)) + 3200);
+      ttsRuntime.watchdog = setTimeout(function () {
+        if (!settled && runId === ttsRuntime.runId && ttsRuntime.playing && !ttsRuntime.paused) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          finishChunk();
+        }
+      }, estMs);
+
+      try {
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        finishChunk();
+      }
+    }
+    speakOne();
+  }
+
+  function ensureMiniBar() {
+    var bar = $('#tts-mini-bar');
+    if (bar) return bar;
+    bar = document.createElement('div');
+    bar.id = 'tts-mini-bar';
+    bar.innerHTML =
+      '<div class="tts-mini-info">' +
+        '<div id="tts-mini-stage" class="tts-mini-stage">🎧 오디오북 대기</div>' +
+        '<div id="tts-mini-txt" class="tts-mini-txt">-</div>' +
+      '</div>' +
+      '<div class="tts-mini-btns">' +
+        '<button type="button" class="tts-mini-btn" id="tts-m-prev" title="이전">⏮</button>' +
+        '<button type="button" class="tts-mini-btn" id="tts-m-toggle" title="재생/일시정지">⏸</button>' +
+        '<button type="button" class="tts-mini-btn" id="tts-m-next" title="다음">⏭</button>' +
+        '<button type="button" class="tts-mini-btn" id="tts-m-rate" title="배속 변경">1.0x</button>' +
+        '<button type="button" class="tts-mini-btn" id="tts-m-stop" title="정지">✕</button>' +
+      '</div>';
+    document.body.appendChild(bar);
+    $('#tts-m-prev').addEventListener('click', prevTtsItem);
+    $('#tts-m-toggle').addEventListener('click', function () {
+      if (ttsRuntime.paused) resumeTts(); else pauseTts();
+    });
+    $('#tts-m-next').addEventListener('click', nextTtsItem);
+    $('#tts-m-rate').addEventListener('click', function () {
+      var rates = [0.8, 1.0, 1.2, 1.4, 1.6];
+      var i = rates.indexOf(state.ttsPrefs.rate);
+      state.ttsPrefs.rate = rates[(i + 1) % rates.length];
+      saveState();
+      syncTtsUi();
+      showToast('🎧 배속 ' + state.ttsPrefs.rate.toFixed(1) + 'x');
+    });
+    $('#tts-m-stop').addEventListener('click', stopTts);
+    return bar;
+  }
+
+  function syncTtsUi(stageLabel, itemText, thinkPct) {
+    var bar = ensureMiniBar();
+    bar.classList.toggle('show', ttsRuntime.playing);
+    document.body.classList.toggle('tts-active', ttsRuntime.playing);
+    var sleepTag = '';
+    if (ttsRuntime.sleepEndAt > Date.now()) {
+      var remM = Math.ceil((ttsRuntime.sleepEndAt - Date.now()) / 60000);
+      sleepTag = ' · 💤' + remM + '분';
+    }
+    if (stageLabel) {
+      var ms = $('#tts-mini-stage');
+      if (ms) ms.textContent = stageLabel + sleepTag;
+      var ps = $('#tts-panel-stage');
+      if (ps) ps.textContent = stageLabel + sleepTag;
+    }
+    if (itemText !== undefined) {
+      var mt = $('#tts-mini-txt');
+      if (mt) mt.textContent = itemText;
+    }
+    var mTog = $('#tts-m-toggle');
+    if (mTog) mTog.textContent = ttsRuntime.paused ? '▶' : '⏸';
+    var mRate = $('#tts-m-rate');
+    if (mRate) mRate.textContent = (state.ttsPrefs.rate || 1.0).toFixed(1) + 'x';
+
+    var stBar = $('#tts-status-bar');
+    if (stBar) stBar.classList.toggle('active', ttsRuntime.playing);
+    var tFill = $('#tts-think-fill');
+    if (tFill && typeof thinkPct === 'number') tFill.style.width = thinkPct + '%';
+
+    var pBtn = $('#tts-main-play');
+    if (pBtn) {
+      pBtn.classList.toggle('playing', ttsRuntime.playing && !ttsRuntime.paused);
+      pBtn.textContent = ttsRuntime.playing
+        ? (ttsRuntime.paused ? '▶ 이어서 듣기' : '⏸ 일시정지')
+        : '🎧 플래시카드 오디오북 시작';
+    }
+  }
+
+  function scheduleSleepTimer() {
+    clearTimeout(ttsRuntime.sleepTimer);
+    ttsRuntime.sleepEndAt = 0;
+    var mins = state.ttsPrefs.sleepMin || 0;
+    if (mins > 0 && ttsRuntime.playing) {
+      ttsRuntime.sleepEndAt = Date.now() + mins * 60000;
+      ttsRuntime.sleepTimer = setTimeout(function () {
+        stopTts();
+        showToast('💤 취침 타이머(' + mins + '분) 종료 — 오디오북을 정지했습니다.');
+      }, mins * 60000);
+    }
+  }
+
+  function refreshActiveFlashView() {
+    if (typeof renderFlash === 'function' && $('#flash-root') && $('#view-flash') && $('#view-flash').classList.contains('active')) {
+      renderFlash();
+    } else if (typeof renderDrill === 'function' && $('#drill-root') && $('#view-drill') && $('#view-drill').classList.contains('active')) {
+      renderDrill();
+    }
+  }
+
+  function playCurrentFlashCard() {
+    if (!ttsRuntime.playing || ttsRuntime.paused) return;
+    if (!flashDeck || !flashDeck.length) {
+      if (typeof buildFlashDeck === 'function') buildFlashDeck(false);
+    }
+    if (!flashDeck || !flashDeck.length) {
+      showToast('재생할 플래시카드가 없습니다.');
+      stopTts();
+      return;
+    }
+    var runId = ++ttsRuntime.runId;
+    clearTtsTimers();
+    var card = flashDeck[flashIdx];
+    if (!card) { flashIdx = 0; card = flashDeck[0]; }
+
+    // 1. Show front & speak question
+    flashFlipped = false;
+    var cardEl = $('#flash-card-el');
+    if (cardEl) cardEl.classList.remove('flipped');
+    refreshActiveFlashView();
+
+    var idxTag = (flashIdx + 1) + '/' + flashDeck.length;
+    ttsRuntime.stage = 'front';
+    syncTtsUi('🔊 문제 읽는 중 (' + idxTag + ')', card.front, 0);
+    updateMediaSession(card.front, card.cat + ' (' + idxTag + ')');
+
+    var frontSpeech = card.front + (card.hint && card.hint.length <= 50 ? '. ' + card.hint : '');
+    speakChunks(frontSpeech, runId, function () {
+      if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+
+      // 2. Think countdown (1/2/3/5s)
+      var pauseMs = (state.ttsPrefs.pauseSec || 2) * 1000;
+      var started = Date.now();
+      ttsRuntime.stage = 'think';
+      ttsRuntime.thinkTick = setInterval(function () {
+        if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+        var elap = Date.now() - started;
+        var rem = Math.max(0, (pauseMs - elap) / 1000).toFixed(1);
+        var pct = Math.min(100, Math.round((elap / pauseMs) * 100));
+        syncTtsUi('⏳ 정답 생각 시간 (' + rem + '초)', card.front, pct);
+      }, 100);
+
+      ttsRuntime.thinkTimer = setTimeout(function () {
+        clearInterval(ttsRuntime.thinkTick);
+        if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+
+        // 3. Flip card & speak back
+        flashFlipped = true;
+        var ce = $('#flash-card-el');
+        if (ce) ce.classList.add('flipped');
+        ttsRuntime.stage = 'back';
+        syncTtsUi('✅ 정답 읽는 중 (' + idxTag + ')', card.back, 100);
+
+        var speakBack = function (doneCb) {
+          speakChunks('정답. ' + card.back, runId, doneCb);
+        };
+        speakBack(function () {
+          if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+          var afterBack = function () {
+            if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+            ttsRuntime.thinkTimer = setTimeout(function () {
+              if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+              if (flashIdx + 1 >= flashDeck.length) {
+                if (state.ttsPrefs.loop) {
+                  flashIdx = 0;
+                  playCurrentFlashCard();
+                } else {
+                  stopTts();
+                  showToast('🎉 플래시카드 오디오북 1회 완주!');
+                }
+              } else {
+                flashIdx += 1;
+                playCurrentFlashCard();
+              }
+            }, 900);
+          };
+          if (state.ttsPrefs.repeatBack) {
+            ttsRuntime.thinkTimer = setTimeout(function () { speakBack(afterBack); }, 600);
+          } else {
+            afterBack();
+          }
+        });
+      }, pauseMs);
+    });
+  }
+
+  function playCurrentHighlightItem() {
+    if (!ttsRuntime.playing || ttsRuntime.paused) return;
+    if (!ttsRuntime.hlQueue.length) { stopTts(); return; }
+    var runId = ++ttsRuntime.runId;
+    clearTtsTimers();
+    var hl = ttsRuntime.hlQueue[ttsRuntime.hlIdx];
+    if (!hl) { ttsRuntime.hlIdx = 0; hl = ttsRuntime.hlQueue[0]; }
+
+    var idxTag = (ttsRuntime.hlIdx + 1) + '/' + ttsRuntime.hlQueue.length;
+    var colorName = hl.color === 'pink' ? '함정 주의' : (hl.color === 'green' ? '실기 중요' : '핵심 암기');
+    ttsRuntime.stage = 'hl';
+    syncTtsUi('🖍️ 형광펜 듣기 (' + idxTag + ' · ' + colorName + ')', (hl.subTitle ? '[' + hl.subTitle + '] ' : '') + hl.fullSentence, 100);
+    updateMediaSession(hl.text, hl.secTitle);
+
+    var speech = (hl.secTitle ? hl.secTitle + '. ' : '') +
+                 (hl.subTitle ? hl.subTitle + '. ' : '') +
+                 (hl.fullSentence || hl.text) +
+                 (hl.note ? '. 메모. ' + hl.note : '');
+
+    speakChunks(speech, runId, function () {
+      if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+      ttsRuntime.thinkTimer = setTimeout(function () {
+        if (runId !== ttsRuntime.runId || !ttsRuntime.playing || ttsRuntime.paused) return;
+        if (ttsRuntime.hlIdx + 1 >= ttsRuntime.hlQueue.length) {
+          if (state.ttsPrefs.loop) {
+            ttsRuntime.hlIdx = 0;
+            playCurrentHighlightItem();
+          } else {
+            stopTts();
+            showToast('🎉 내 형광펜 오디오 회독 완주!');
+          }
+        } else {
+          ttsRuntime.hlIdx += 1;
+          playCurrentHighlightItem();
+        }
+      }, 1100);
+    });
+  }
+
+  function startFlashAudioBook() {
+    if (!('speechSynthesis' in window)) {
+      showToast('이 브라우저는 오디오북(TTS)을 지원하지 않습니다.');
+      return;
+    }
+    refreshKoreanVoices();
+    ttsRuntime.mode = 'flash';
+    ttsRuntime.playing = true;
+    ttsRuntime.paused = false;
+    requestWakeLockIfEnabled();
+    scheduleSleepTimer();
+    playCurrentFlashCard();
+  }
+
+  function startHighlightsAudioBook(list) {
+    if (!('speechSynthesis' in window)) {
+      showToast('이 브라우저는 오디오북(TTS)을 지원하지 않습니다.');
+      return;
+    }
+    if (!list || !list.length) {
+      showToast('읽을 형광펜 문장이 없습니다. 본문에서 중요한 문장을 칠해 보세요!');
+      return;
+    }
+    refreshKoreanVoices();
+    ttsRuntime.mode = 'highlights';
+    ttsRuntime.hlQueue = list.slice();
+    ttsRuntime.hlIdx = 0;
+    ttsRuntime.playing = true;
+    ttsRuntime.paused = false;
+    requestWakeLockIfEnabled();
+    scheduleSleepTimer();
+    playCurrentHighlightItem();
+  }
+
+  function pauseTts() {
+    if (!ttsRuntime.playing) return;
+    ttsRuntime.paused = true;
+    ttsRuntime.runId += 1;
+    clearTtsTimers();
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    syncTtsUi('⏸ 일시정지됨', undefined, 0);
+    updateMediaSession('일시정지됨');
+  }
+
+  function resumeTts() {
+    if (!ttsRuntime.playing) { startFlashAudioBook(); return; }
+    ttsRuntime.paused = false;
+    requestWakeLockIfEnabled();
+    if (ttsRuntime.mode === 'highlights') playCurrentHighlightItem();
+    else playCurrentFlashCard();
+  }
+
+  function stopTts() {
+    ttsRuntime.playing = false;
+    ttsRuntime.paused = false;
+    ttsRuntime.stage = 'idle';
+    ttsRuntime.runId += 1;
+    clearTtsTimers();
+    clearTimeout(ttsRuntime.sleepTimer);
+    ttsRuntime.sleepEndAt = 0;
+    releaseWakeLock();
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    syncTtsUi('🎧 오디오북 정지', '-', 0);
+    updateMediaSession('');
+  }
+
+  function nextTtsItem() {
+    if (!ttsRuntime.playing) return;
+    ttsRuntime.paused = false;
+    if (ttsRuntime.mode === 'highlights') {
+      ttsRuntime.hlIdx = (ttsRuntime.hlIdx + 1) % (ttsRuntime.hlQueue.length || 1);
+      playCurrentHighlightItem();
+    } else {
+      flashIdx = (flashIdx + 1) % (flashDeck.length || 1);
+      playCurrentFlashCard();
+    }
+  }
+
+  function prevTtsItem() {
+    if (!ttsRuntime.playing) return;
+    ttsRuntime.paused = false;
+    if (ttsRuntime.mode === 'highlights') {
+      ttsRuntime.hlIdx = (ttsRuntime.hlIdx - 1 + ttsRuntime.hlQueue.length) % (ttsRuntime.hlQueue.length || 1);
+      playCurrentHighlightItem();
+    } else {
+      flashIdx = (flashIdx - 1 + flashDeck.length) % (flashDeck.length || 1);
+      playCurrentFlashCard();
+    }
+  }
+
+  function previewTtsVoice() {
+    if (!('speechSynthesis' in window)) {
+      showToast('브라우저 TTS 미지원');
+      return;
+    }
+    var wasPlaying = ttsRuntime.playing;
+    if (wasPlaying) stopTts();
+    refreshKoreanVoices();
+    var cfg = pickVoiceAndParams();
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    var u = new SpeechSynthesisUtterance('안녕하세요. 정보보안과 핵심 개념을 귀로 암기하는 오디오북 미리듣기입니다.');
+    u.lang = (cfg.voice && cfg.voice.lang) || 'ko-KR';
+    if (cfg.voice) u.voice = cfg.voice;
+    u.rate = cfg.rate;
+    u.pitch = cfg.pitch;
+    window.speechSynthesis.speak(u);
+    var vName = cfg.voice ? (cfg.voice.name + (cfg.voice.localService ? ' (✈️오프라인)' : ' (🌐온라인)')) : '시스템 기본 음성';
+    showToast('🔊 미리듣기: ' + vName);
+  }
+
+  function mountTtsPanelInto(container) {
+    if (!container) return;
+    var existing = $('#tts-panel', container);
+    if (existing) existing.remove();
+    ensureTtsHlState();
+    var p = state.ttsPrefs;
+    var ko = refreshKoreanVoices();
+    var localCnt = ko.filter(function (v) { return !!v.localService; }).length;
+    var badgeHtml = localCnt > 0
+      ? '<span class="tts-badge-offline">✈️ 오프라인 로컬 음성 ' + localCnt + '개 지원</span>'
+      : '<span class="tts-badge-online">🌐 브라우저 기본 음성</span>';
+
+    var styleChips = TTS_STYLES.map(function (st) {
+      return '<button type="button" class="tts-chip ' + (p.style === st.id ? 'active' : '') + '" data-tts-style="' + st.id + '">' + st.label + '</button>';
+    }).join('');
+
+    var rateChips = [0.8, 1.0, 1.2, 1.4, 1.6].map(function (r) {
+      return '<button type="button" class="tts-chip ' + (Math.abs((p.rate || 1) - r) < 0.01 ? 'active' : '') + '" data-tts-rate="' + r + '">' + r.toFixed(1) + 'x</button>';
+    }).join('');
+
+    var pauseChips = [1, 2, 3, 5].map(function (sec) {
+      return '<button type="button" class="tts-chip ' + ((p.pauseSec || 2) === sec ? 'active' : '') + '" data-tts-pause="' + sec + '">' + sec + '초</button>';
+    }).join('');
+
+    var sleepChips = [
+      { m: 0, lbl: '끔' },
+      { m: 15, lbl: '15분' },
+      { m: 30, lbl: '30분' }
+    ].map(function (o) {
+      return '<button type="button" class="tts-chip ' + ((p.sleepMin || 0) === o.m ? 'active' : '') + '" data-tts-sleep="' + o.m + '">' + o.lbl + '</button>';
+    }).join('');
+
+    var voiceOpts = '<option value="">✨ 자동 선택 (오프라인 우선 · 스타일 맞춤)</option>' +
+      ko.map(function (v) {
+        var tag = v.localService ? '✈️ [오프라인] ' : '🌐 [온라인] ';
+        var g = detectVoiceGender(v);
+        var gTag = g === 'female' ? '👩 ' : (g === 'male' ? '👨 ' : '');
+        return '<option value="' + escHtml(v.voiceURI) + '" ' + (p.voiceURI === v.voiceURI ? 'selected' : '') + '>' + tag + gTag + escHtml(v.name) + '</option>';
+      }).join('');
+
+    var isMobPanel = window.innerWidth <= 768;
+    if (typeof ttsRuntime.settingsOpen !== 'boolean') ttsRuntime.settingsOpen = !isMobPanel;
+
+    var panel = document.createElement('div');
+    panel.id = 'tts-panel';
+    panel.className = 'tts-panel';
+    panel.innerHTML =
+      '<div class="tts-panel-top">' +
+        '<div class="tts-title-row">' +
+          '<strong style="font-size:14.5px;color:var(--text-main);">🎧 이어폰 오디오북 (TTS)</strong>' +
+          badgeHtml +
+        '</div>' +
+        '<div class="tts-main-actions">' +
+          '<button type="button" class="tts-play-btn ' + (ttsRuntime.playing && !ttsRuntime.paused ? 'playing' : '') + '" id="tts-main-play">' +
+            (ttsRuntime.playing ? (ttsRuntime.paused ? '▶ 이어서 듣기' : '⏸ 일시정지') : '🎧 플래시카드 오디오북 시작') +
+          '</button>' +
+          '<button type="button" class="btn" id="tts-preview-btn" style="padding:7px 11px;font-size:12px;">🔊 미리듣기</button>' +
+          '<button type="button" class="btn" id="tts-stop-btn" style="padding:7px 10px;font-size:12px;">⏹ 정지</button>' +
+          '<button type="button" class="btn" id="tts-toggle-cfg" style="padding:7px 10px;font-size:12px;">' + (ttsRuntime.settingsOpen ? '▲ 설정 접기' : '⚙️ 음성·배속') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="tts-status-bar" class="tts-status-bar ' + (ttsRuntime.playing ? 'active' : '') + '">' +
+        '<div class="tts-status-row"><span id="tts-panel-stage">🎧 재생 대기 중</span><span style="font-size:11px;color:var(--text-muted);">문제 → ' + (p.pauseSec || 2) + '초 생각 → 정답 자동플립</span></div>' +
+        '<div class="tts-think-track"><div id="tts-think-fill" class="tts-think-fill"></div></div>' +
+      '</div>' +
+      '<div class="tts-controls-grid ' + (ttsRuntime.settingsOpen ? '' : 'collapsed') + '">' +
+        '<div class="tts-ctrl-group">' +
+          '<span class="tts-ctrl-lbl">목소리 스타일 (여성/남성 톤)</span>' +
+          '<div class="tts-chip-row">' + styleChips + '</div>' +
+        '</div>' +
+        '<div class="tts-ctrl-group">' +
+          '<span class="tts-ctrl-lbl">기기 내장 음성 직접 선택</span>' +
+          '<select id="tts-voice-sel" class="tts-voice-select">' + voiceOpts + '</select>' +
+        '</div>' +
+        '<div class="tts-ctrl-group">' +
+          '<span class="tts-ctrl-lbl">배속 · 생각 시간 · 취침 타이머</span>' +
+          '<div class="tts-chip-row">' + rateChips + '</div>' +
+          '<div class="tts-chip-row" style="margin-top:3px;"><span style="font-size:11px;color:var(--text-muted);align-self:center;">생각:</span>' + pauseChips + '<span style="font-size:11px;color:var(--text-muted);align-self:center;margin-left:4px;">취침:</span>' + sleepChips + '</div>' +
+        '</div>' +
+        '<div class="tts-ctrl-group">' +
+          '<span class="tts-ctrl-lbl">반복 &amp; 모바일 옵션</span>' +
+          '<div class="tts-chip-row">' +
+            '<button type="button" class="tts-chip ' + (p.loop ? 'active' : '') + '" id="tts-opt-loop">🔁 무한루프</button>' +
+            '<button type="button" class="tts-chip ' + (p.repeatBack ? 'active' : '') + '" id="tts-opt-rep">🔂 정답 2회</button>' +
+            '<button type="button" class="tts-chip ' + (p.wakeLock ? 'active' : '') + '" id="tts-opt-wake">📱 화면유지</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    // Insert right before flash-stage if present, else at top
+    var stage = container.querySelector('.flash-stage');
+    if (stage && stage.parentNode) stage.parentNode.insertBefore(panel, stage);
+    else container.insertBefore(panel, container.firstChild);
+
+    $('#tts-main-play', panel).addEventListener('click', function () {
+      if (ttsRuntime.playing && !ttsRuntime.paused) pauseTts();
+      else if (ttsRuntime.playing && ttsRuntime.paused) resumeTts();
+      else startFlashAudioBook();
+    });
+    $('#tts-preview-btn', panel).addEventListener('click', previewTtsVoice);
+    $('#tts-stop-btn', panel).addEventListener('click', stopTts);
+    $('#tts-toggle-cfg', panel).addEventListener('click', function () {
+      ttsRuntime.settingsOpen = !ttsRuntime.settingsOpen;
+      mountTtsPanelInto(container);
+    });
+
+    $$('[data-tts-style]', panel).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.ttsPrefs.style = b.getAttribute('data-tts-style');
+        saveState();
+        mountTtsPanelInto(container);
+        showToast('목소리 스타일: ' + b.textContent);
+      });
+    });
+    $$('[data-tts-rate]', panel).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.ttsPrefs.rate = parseFloat(b.getAttribute('data-tts-rate'));
+        saveState();
+        mountTtsPanelInto(container);
+        syncTtsUi();
+      });
+    });
+    $$('[data-tts-pause]', panel).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.ttsPrefs.pauseSec = parseInt(b.getAttribute('data-tts-pause'), 10);
+        saveState();
+        mountTtsPanelInto(container);
+      });
+    });
+    $$('[data-tts-sleep]', panel).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.ttsPrefs.sleepMin = parseInt(b.getAttribute('data-tts-sleep'), 10);
+        saveState();
+        scheduleSleepTimer();
+        mountTtsPanelInto(container);
+        showToast(state.ttsPrefs.sleepMin ? ('💤 취침 타이머 ' + state.ttsPrefs.sleepMin + '분 설정') : '취침 타이머 해제');
+      });
+    });
+    var vSel = $('#tts-voice-sel', panel);
+    if (vSel) {
+      vSel.addEventListener('change', function () {
+        state.ttsPrefs.voiceURI = vSel.value;
+        saveState();
+      });
+    }
+    $('#tts-opt-loop', panel).addEventListener('click', function () {
+      state.ttsPrefs.loop = !state.ttsPrefs.loop; saveState(); mountTtsPanelInto(container);
+    });
+    $('#tts-opt-rep', panel).addEventListener('click', function () {
+      state.ttsPrefs.repeatBack = !state.ttsPrefs.repeatBack; saveState(); mountTtsPanelInto(container);
+    });
+    $('#tts-opt-wake', panel).addEventListener('click', function () {
+      state.ttsPrefs.wakeLock = !state.ttsPrefs.wakeLock; saveState();
+      if (ttsRuntime.playing) requestWakeLockIfEnabled();
+      mountTtsPanelInto(container);
+    });
+  }
+
+  /* -------------------- MODULE B: CONTEXT-PRESERVING 3-COLOR HIGHLIGHTER -------------------- */
+  var HL_COLORS = {
+    yellow: { icon: '🟡', label: '핵심 암기', short: '핵심' },
+    pink:   { icon: '🩷', label: '함정·주의', short: '함정' },
+    green:  { icon: '🟢', label: '실기·서술', short: '실기' }
+  };
+  var hlTapActive = false;
+  var hlTapColor = 'yellow';
+  var hlReviewFilter = 'all'; // 'all' | 'yellow' | 'pink' | 'green'
+  var hlReviewCloze = false;
+  var pendingRange = null;
+
+  function getReaderCanvases() {
+    return $$('article.reader-canvas');
+  }
+
+  function getViewNameForCanvas(canvas) {
+    if (!canvas) return 'reader';
+    if (canvas.id === 'reader-canvas-written') return 'written';
+    if (canvas.id === 'reader-canvas-practical') return 'practical';
+    return 'reader';
+  }
+
+  function isBlockHighlightable(el) {
+    if (!el || !el.closest) return false;
+    if (el.closest('svg, pre, button, input, textarea, select, .quiz-pr-box, .sec-actions, .sec-note-box, .cloze-banner, .hl-tap-banner, .lab-card, .ch-lab, .chapter-divider')) {
+      return false;
+    }
+    return true;
+  }
+
+  function findEnclosingSection(node, canvas) {
+    var cur = node.nodeType === 1 ? node : node.parentElement;
+    while (cur && cur !== canvas) {
+      var prev = cur.previousElementSibling;
+      while (prev) {
+        if (prev.matches && prev.matches('h2.sec-title[id]')) {
+          return { id: prev.id, title: extractCleanHeadingText(prev) };
+        }
+        var innerH2 = prev.querySelectorAll ? prev.querySelectorAll('h2.sec-title[id]') : [];
+        if (innerH2.length) {
+          var lastH2 = innerH2[innerH2.length - 1];
+          return { id: lastH2.id, title: extractCleanHeadingText(lastH2) };
+        }
+        prev = prev.previousElementSibling;
+      }
+      cur = cur.parentElement;
+    }
+    return { id: (DATA.toc && DATA.toc[0] && DATA.toc[0].id) || '', title: '단권노트 본문' };
+  }
+
+  function extractCleanHeadingText(h2) {
+    var clone = h2.cloneNode(true);
+    $$('.sec-actions, .badge', clone).forEach(function (x) { x.remove(); });
+    return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function findEnclosingSubTitle(blockEl, canvas) {
+    if (!blockEl) return '';
+    // 1. Inside table cell -> combine row first cell + column header!
+    var td = blockEl.closest('td');
+    if (td) {
+      var tr = td.parentElement;
+      var tbl = td.closest('table');
+      var colIdx = Array.prototype.indexOf.call(tr.children, td);
+      var th = tbl ? tbl.querySelectorAll('thead th')[colIdx] : null;
+      var rowKey = (tr && tr.children[0] && tr.children[0] !== td) ? (tr.children[0].textContent || '').trim().slice(0, 26) : '';
+      var colKey = th ? (th.textContent || '').trim().slice(0, 22) : '';
+      if (rowKey && colKey) return '표 · ' + rowKey + ' (' + colKey + ')';
+      if (colKey) return '표 · ' + colKey;
+      if (rowKey) return '표 · ' + rowKey;
+    }
+    // 2. Inside callout box / card
+    var box = blockEl.closest('.box, .box-bg, .primer-card, .mini-card, .quiz-card');
+    if (box) {
+      var bt = box.querySelector('.box-title, h4, h5, .quiz-q-hdr strong');
+      if (bt) return (bt.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+    }
+    // 3. Nearest preceding h3 / h4
+    var cur = blockEl;
+    while (cur && cur !== canvas) {
+      var prev = cur.previousElementSibling;
+      while (prev) {
+        if (prev.matches && prev.matches('h2.sec-title')) return '';
+        if (prev.matches && prev.matches('h3.sub-title, h4.mini-title')) {
+          return (prev.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+        }
+        prev = prev.previousElementSibling;
+      }
+      cur = cur.parentElement;
+    }
+    return '';
+  }
+
+  function extractSentenceContext(fullText, selText, startHint) {
+    var cleanFull = String(fullText || '').replace(/\s+/g, ' ').trim();
+    var cleanSel = String(selText || '').replace(/\s+/g, ' ').trim();
+    if (!cleanSel) return { prefix: '', text: '', suffix: '', fullSentence: '' };
+
+    var pos = -1;
+    if (typeof startHint === 'number' && startHint >= 0) {
+      var near = cleanFull.indexOf(cleanSel, Math.max(0, startHint - 15));
+      if (near !== -1) pos = near;
+    }
+    if (pos === -1) pos = cleanFull.indexOf(cleanSel);
+    if (pos === -1) {
+      return { prefix: '', text: cleanSel, suffix: '', fullSentence: cleanSel };
+    }
+
+    // Expand backwards to sentence start (up to 95 chars)
+    var sStart = pos;
+    var minStart = Math.max(0, pos - 95);
+    while (sStart > minStart) {
+      var ch = cleanFull[sStart - 1];
+      if ((ch === '.' || ch === '!' || ch === '?' || ch === '•') && sStart < pos - 3) break;
+      sStart--;
+    }
+    // Expand forwards to sentence end (up to 95 chars)
+    var sEnd = pos + cleanSel.length;
+    var maxEnd = Math.min(cleanFull.length, sEnd + 95);
+    while (sEnd < maxEnd) {
+      var ch2 = cleanFull[sEnd];
+      sEnd++;
+      if ((ch2 === '.' || ch2 === '!' || ch2 === '?') && sEnd > pos + cleanSel.length + 2) break;
+    }
+
+    var prefix = cleanFull.slice(sStart, pos);
+    var suffix = cleanFull.slice(pos + cleanSel.length, sEnd);
+    if (sStart > 0 && prefix.length > 0 && !/^[(\[「]/.test(prefix.trim())) prefix = '…' + prefix.replace(/^\s+/, '');
+    if (sEnd < cleanFull.length && suffix.length > 0 && !/[.!?]$/.test(suffix.trim())) suffix = suffix.replace(/\s+$/, '') + '…';
+
+    return {
+      prefix: prefix,
+      text: cleanSel,
+      suffix: suffix,
+      fullSentence: (prefix + cleanSel + suffix).replace(/^…|…$/g, '').trim()
+    };
+  }
+
+  function wrapRangeTextNodes(range, hlId, color) {
+    // Collect TextNodes intersecting range cleanly (safe across <strong>, <code>, .g-tip)
+    var root = range.commonAncestorContainer;
+    if (root.nodeType === 3) root = root.parentNode;
+    var textNodes = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue || !n.nodeValue.trim()) continue;
+      if (!isBlockHighlightable(n.parentElement)) continue;
+      try {
+        if (range.intersectsNode(n)) textNodes.push(n);
+      } catch (e) {}
+    }
+    var wrapped = 0;
+    textNodes.forEach(function (tn) {
+      var start = (tn === range.startContainer) ? range.startOffset : 0;
+      var end = (tn === range.endContainer) ? range.endOffset : tn.nodeValue.length;
+      if (end <= start) return;
+      var subRange = document.createRange();
+      subRange.setStart(tn, start);
+      subRange.setEnd(tn, end);
+      var mark = document.createElement('mark');
+      mark.className = 'user-hl hl-' + color;
+      mark.setAttribute('data-hl-id', hlId);
+      try {
+        subRange.surroundContents(mark);
+        wrapped++;
+      } catch (e) {}
+    });
+    return wrapped > 0;
+  }
+
+  function getCanvasBlocks(canvas) {
+    return $$('p, li, td, .formula-box, .glossary-item, .box, .box-bg', canvas).filter(function (el) {
+      return isBlockHighlightable(el);
+    });
+  }
+
+  function applySingleHighlightToDom(hl) {
+    // Skip if already present in DOM
+    if ($('mark.user-hl[data-hl-id="' + hl.id + '"]')) return true;
+    var canvases = getReaderCanvases();
+    var canvas = canvases.filter(function (c) { return getViewNameForCanvas(c) === hl.view; })[0] || canvases[0];
+    if (!canvas) return false;
+
+    var blocks = getCanvasBlocks(canvas);
+    var candidates = [];
+    if (typeof hl.blockIdx === 'number' && blocks[hl.blockIdx]) candidates.push(blocks[hl.blockIdx]);
+    // Fallback: search blocks after secId
+    var secEl = hl.secId ? document.getElementById(hl.secId) : null;
+    if (secEl) {
+      blocks.forEach(function (b) {
+        if (candidates.indexOf(b) === -1 && (secEl.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+          candidates.push(b);
+        }
+      });
+    }
+
+    var targetTxt = hl.text;
+    if (!targetTxt) return false;
+    var normTarget = targetTxt.replace(/\s+/g, ' ').trim();
+
+    for (var i = 0; i < Math.min(candidates.length, 160); i++) {
+      var blk = candidates[i];
+      // Build flat text map of TextNodes in blk
+      var walker = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      var full = '';
+      var tn;
+      while ((tn = walker.nextNode())) {
+        if (!isBlockHighlightable(tn.parentElement)) continue;
+        if (tn.parentElement && tn.parentElement.closest('mark.user-hl')) continue;
+        nodes.push({ node: tn, start: full.length, end: full.length + tn.nodeValue.length });
+        full += tn.nodeValue;
+      }
+      var idx = full.indexOf(targetTxt);
+      if (idx === -1) idx = full.indexOf(normTarget);
+      if (idx === -1) continue;
+
+      // Verify context hint if multiple matches exist
+      var cleanPre = (hl.prefix || '').replace(/^…/, '').trim().slice(-10);
+      if (cleanPre && full.indexOf(cleanPre) !== -1) {
+        var ctxIdx = full.indexOf(cleanPre);
+        var nearIdx = full.indexOf(targetTxt, ctxIdx);
+        if (nearIdx !== -1 && nearIdx - ctxIdx < 40) idx = nearIdx;
+      }
+
+      var endIdx = idx + targetTxt.length;
+      var startObj = null, endObj = null;
+      for (var k = 0; k < nodes.length; k++) {
+        if (!startObj && nodes[k].end > idx) startObj = { node: nodes[k].node, off: idx - nodes[k].start };
+        if (nodes[k].end >= endIdx) { endObj = { node: nodes[k].node, off: endIdx - nodes[k].start }; break; }
+      }
+      if (startObj && endObj) {
+        try {
+          var r = document.createRange();
+          r.setStart(startObj.node, Math.max(0, startObj.off));
+          r.setEnd(endObj.node, Math.min(endObj.node.nodeValue.length, endObj.off));
+          if (wrapRangeTextNodes(r, hl.id, hl.color)) return true;
+        } catch (e) {}
+      }
+    }
+    return false;
+  }
+
+  function unwrapHighlightFromDom(hlId) {
+    $$('mark.user-hl[data-hl-id="' + hlId + '"]').forEach(function (mark) {
+      var parent = mark.parentNode;
+      if (!parent) return;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+      parent.normalize();
+    });
+  }
+
+  function restoreAllHighlights() {
+    ensureTtsHlState();
+    // Clear stale marks not in state
+    var validIds = {};
+    state.highlights.forEach(function (h) { validIds[h.id] = true; });
+    $$('mark.user-hl').forEach(function (m) {
+      var id = m.getAttribute('data-hl-id');
+      if (!validIds[id]) unwrapHighlightFromDom(id);
+    });
+    state.highlights.forEach(function (hl) {
+      applySingleHighlightToDom(hl);
+    });
+  }
+
+  function createHighlightFromRange(range, color) {
+    if (!range || range.collapsed) return null;
+    var containerEl = range.commonAncestorContainer.nodeType === 1
+      ? range.commonAncestorContainer
+      : range.commonAncestorContainer.parentElement;
+    var canvas = containerEl ? containerEl.closest('article.reader-canvas') : null;
+    if (!canvas || !isBlockHighlightable(containerEl)) return null;
+
+    var rawSel = range.toString().replace(/\s+/g, ' ').trim();
+    if (rawSel.length < 2) {
+      showToast('2글자 이상 선택해 주세요.');
+      return null;
+    }
+
+    var blockEl = containerEl.closest('li, p, td, .formula-box, .glossary-item, .box, .box-bg') || containerEl;
+    var blocks = getCanvasBlocks(canvas);
+    var blockIdx = blocks.indexOf(blockEl);
+    var sec = findEnclosingSection(blockEl, canvas);
+    var subTitle = findEnclosingSubTitle(blockEl, canvas);
+    var blkText = (blockEl.textContent || '').replace(/\s+/g, ' ').trim();
+    var ctx = extractSentenceContext(blkText, rawSel, -1);
+
+    var hlId = 'hl-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    var ok = wrapRangeTextNodes(range, hlId, color);
+    if (!ok) {
+      showToast('이 영역은 형광펜으로 칠할 수 없습니다.');
+      return null;
+    }
+
+    var hlObj = {
+      id: hlId,
+      color: color,
+      view: getViewNameForCanvas(canvas),
+      secId: sec.id,
+      secTitle: sec.title,
+      subTitle: subTitle,
+      text: ctx.text,
+      prefix: ctx.prefix,
+      suffix: ctx.suffix,
+      fullSentence: ctx.fullSentence,
+      blockIdx: blockIdx,
+      note: '',
+      createdAt: Date.now()
+    };
+
+    ensureTtsHlState();
+    state.highlights.unshift(hlObj);
+    saveState();
+    var cMeta = HL_COLORS[color] || HL_COLORS.yellow;
+    showToast(cMeta.icon + ' ' + cMeta.label + ' 형광펜 저장됨! (대시보드에서 문맥 회독)');
+    return hlObj;
+  }
+
+  /* Selection Toolbar + Edit Popover + Tap-to-Highlight Mode */
+  var selBarEl = null;
+  var editPopEl = null;
+  var editingHlId = null;
+
+  function ensureHighlightUi() {
+    if (!selBarEl) {
+      selBarEl = document.createElement('div');
+      selBarEl.id = 'hl-sel-bar';
+      selBarEl.innerHTML =
+        '<button type="button" class="hl-pick-btn hl-pick-yellow" data-hlc="yellow">🟡 핵심</button>' +
+        '<button type="button" class="hl-pick-btn hl-pick-pink" data-hlc="pink">🩷 함정</button>' +
+        '<button type="button" class="hl-pick-btn hl-pick-green" data-hlc="green">🟢 실기</button>' +
+        '<button type="button" class="hl-pick-btn hl-pick-cancel" id="hl-sel-cancel">✕</button>';
+      document.body.appendChild(selBarEl);
+
+      $$('[data-hlc]', selBarEl).forEach(function (btn) {
+        btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var c = btn.getAttribute('data-hlc');
+          if (pendingRange) {
+            createHighlightFromRange(pendingRange, c);
+            pendingRange = null;
+            try { window.getSelection().removeAllRanges(); } catch (err) {}
+          }
+          hideSelBar();
+        });
+      });
+      $('#hl-sel-cancel', selBarEl).addEventListener('click', function () {
+        pendingRange = null;
+        hideSelBar();
+      });
+    }
+
+    if (!editPopEl) {
+      editPopEl = document.createElement('div');
+      editPopEl.id = 'hl-edit-pop';
+      editPopEl.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+          '<strong style="font-size:12.5px;color:var(--text-main);">🖍️ 형광펜 편집</strong>' +
+          '<div style="display:flex;gap:4px;">' +
+            '<button type="button" class="hl-pick-btn hl-pick-yellow" data-ec="yellow" style="padding:3px 7px;font-size:11px;">🟡</button>' +
+            '<button type="button" class="hl-pick-btn hl-pick-pink" data-ec="pink" style="padding:3px 7px;font-size:11px;">🩷</button>' +
+            '<button type="button" class="hl-pick-btn hl-pick-green" data-ec="green" style="padding:3px 7px;font-size:11px;">🟢</button>' +
+          '</div>' +
+        '</div>' +
+        '<input type="text" id="hl-edit-note" placeholder="1줄 암기 팁/메모 입력 후 Enter...">' +
+        '<div style="display:flex;justify-content:space-between;margin-top:8px;gap:6px;">' +
+          '<button type="button" class="btn" id="hl-edit-go-dash" style="padding:4px 9px;font-size:11.5px;">📚 모아보기</button>' +
+          '<div style="display:flex;gap:5px;">' +
+            '<button type="button" class="btn btn-danger" id="hl-edit-del" style="padding:4px 9px;font-size:11.5px;">🗑️ 삭제</button>' +
+            '<button type="button" class="btn btn-primary" id="hl-edit-save" style="padding:4px 9px;font-size:11.5px;">저장</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(editPopEl);
+
+      $$('[data-ec]', editPopEl).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!editingHlId) return;
+          var newC = btn.getAttribute('data-ec');
+          var hl = state.highlights.filter(function (h) { return h.id === editingHlId; })[0];
+          if (hl) {
+            hl.color = newC;
+            saveState();
+            $$('mark.user-hl[data-hl-id="' + editingHlId + '"]').forEach(function (m) {
+              m.className = 'user-hl hl-' + newC;
+            });
+            showToast(HL_COLORS[newC].icon + ' 색상 변경됨');
+          }
+        });
+      });
+
+      function saveNoteAndClose() {
+        if (!editingHlId) return;
+        var hl = state.highlights.filter(function (h) { return h.id === editingHlId; })[0];
+        if (hl) {
+          hl.note = ($('#hl-edit-note').value || '').trim();
+          saveState();
+          showToast('📝 형광펜 메모 저장됨');
+        }
+        hideEditPop();
+      }
+      $('#hl-edit-save', editPopEl).addEventListener('click', saveNoteAndClose);
+      $('#hl-edit-note', editPopEl).addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') saveNoteAndClose();
+      });
+      $('#hl-edit-del', editPopEl).addEventListener('click', function () {
+        if (!editingHlId) return;
+        deleteHighlightById(editingHlId);
+        hideEditPop();
+      });
+      $('#hl-edit-go-dash', editPopEl).addEventListener('click', function () {
+        hideEditPop();
+        switchView('dash');
+        setTimeout(function () {
+          var card = $('#hl-review-card');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      });
+    }
+  }
+
+  function hideSelBar() {
+    if (selBarEl) selBarEl.classList.remove('show', 'mobile-dock');
+  }
+  function hideEditPop() {
+    if (editPopEl) editPopEl.classList.remove('show');
+    editingHlId = null;
+  }
+
+  function deleteHighlightById(hlId) {
+    unwrapHighlightFromDom(hlId);
+    state.highlights = state.highlights.filter(function (h) { return h.id !== hlId; });
+    saveState();
+    showToast('🗑️ 형광펜이 삭제되었습니다.');
+    if ($('#hl-review-card')) renderDashboard();
+  }
+
+  function openEditPopForMark(markEl) {
+    ensureHighlightUi();
+    var id = markEl.getAttribute('data-hl-id');
+    var hl = state.highlights.filter(function (h) { return h.id === id; })[0];
+    if (!hl) return;
+    editingHlId = id;
+    $('#hl-edit-note').value = hl.note || '';
+    editPopEl.classList.add('show');
+
+    var rect = markEl.getBoundingClientRect();
+    var popW = 290, popH = 128;
+    var left = Math.min(window.innerWidth - popW - 12, Math.max(12, rect.left));
+    var top = rect.bottom + 8;
+    if (top + popH > window.innerHeight - 72) top = Math.max(12, rect.top - popH - 8);
+    editPopEl.style.left = left + 'px';
+    editPopEl.style.top = top + 'px';
+  }
+
+  function handleSelectionChange() {
+    if (hlTapActive) return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+      pendingRange = null;
+      hideSelBar();
+      return;
+    }
+    var range = sel.getRangeAt(0);
+    var anc = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+    if (!anc || !anc.closest('article.reader-canvas') || !isBlockHighlightable(anc)) {
+      pendingRange = null;
+      hideSelBar();
+      return;
+    }
+    var txt = range.toString().trim();
+    if (txt.length < 2) {
+      pendingRange = null;
+      hideSelBar();
+      return;
+    }
+    pendingRange = range.cloneRange();
+    ensureHighlightUi();
+
+    var isMob = window.innerWidth <= 860 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    if (isMob) {
+      selBarEl.classList.add('mobile-dock', 'show');
+    } else {
+      selBarEl.classList.remove('mobile-dock');
+      var rect = range.getBoundingClientRect();
+      var bw = 248;
+      var left = Math.min(window.innerWidth - bw - 12, Math.max(12, rect.left + rect.width / 2 - bw / 2));
+      var top = rect.top - 46;
+      if (top < 64) top = rect.bottom + 8;
+      selBarEl.style.left = left + 'px';
+      selBarEl.style.top = top + 'px';
+      selBarEl.classList.add('show');
+    }
+  }
+
+  function toggleTapHighlighterMode(forceState) {
+    hlTapActive = (typeof forceState === 'boolean') ? forceState : !hlTapActive;
+    document.body.classList.toggle('hl-tap-mode', hlTapActive);
+    var b1 = $('#btn-hl-mode');
+    if (b1) b1.classList.toggle('on', hlTapActive);
+    var b2 = $('#m-btn-hl-mode');
+    if (b2) b2.classList.toggle('on', hlTapActive);
+    hideSelBar();
+    showToast(hlTapActive ? '🖍️ 원터치 문장 형광펜 ON — 본문 문장을 탭하면 바로 칠해집니다!' : '🖍️ 원터치 형광펜 OFF (드래그 선택은 언제든 가능)');
+  }
+
+  function injectTapBannersAndButtons() {
+    // 1. Tap banner inside each reader canvas
+    getReaderCanvases().forEach(function (canvas) {
+      if (canvas.querySelector('.hl-tap-banner')) return;
+      var b = document.createElement('div');
+      b.className = 'hl-tap-banner';
+      b.innerHTML =
+        '<span>🖍️ <b>문장 원터치 형광펜 ON</b> — 원하는 문장/표 셀을 탭해 즉시 마킹!</span>' +
+        '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
+          '<button type="button" class="hl-pick-btn hl-pick-yellow" data-tapc="yellow">🟡 핵심</button>' +
+          '<button type="button" class="hl-pick-btn hl-pick-pink" data-tapc="pink">🩷 함정</button>' +
+          '<button type="button" class="hl-pick-btn hl-pick-green" data-tapc="green">🟢 실기</button>' +
+          '<button type="button" class="hl-pick-btn hl-pick-cancel" data-tapc="off">✕ 끄기</button>' +
+        '</div>';
+      var clozeBanner = canvas.querySelector('.cloze-banner');
+      if (clozeBanner) clozeBanner.insertAdjacentElement('afterend', b);
+      else canvas.insertBefore(b, canvas.firstChild);
+
+      $$('[data-tapc]', b).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var v = btn.getAttribute('data-tapc');
+          if (v === 'off') { toggleTapHighlighterMode(false); return; }
+          hlTapColor = v;
+          showToast(HL_COLORS[v].icon + ' 펜 색상: ' + HL_COLORS[v].label);
+        });
+      });
+    });
+
+    // 2. Topbar quick toggle button next to #btn-review
+    var revBtn = $('#btn-review');
+    if (revBtn && !$('#btn-hl-mode')) {
+      var hlBtn = document.createElement('button');
+      hlBtn.id = 'btn-hl-mode';
+      hlBtn.type = 'button';
+      hlBtn.className = 'tool-btn';
+      hlBtn.title = '문장 원터치 형광펜 모드 토글 (평소엔 드래그로도 마킹 가능)';
+      hlBtn.textContent = '🖍️ 형광펜';
+      hlBtn.addEventListener('click', function () { toggleTapHighlighterMode(); });
+      revBtn.insertAdjacentElement('afterend', hlBtn);
+    }
+
+    // 3. Mobile tools sheet tile
+    var mGrid = $('#mobile-tools-bg .sheet-grid');
+    if (mGrid && !$('#m-btn-hl-mode')) {
+      var mBtn = document.createElement('button');
+      mBtn.id = 'm-btn-hl-mode';
+      mBtn.type = 'button';
+      mBtn.className = 'sheet-tile';
+      mBtn.textContent = '🖍️ 원터치 형광펜';
+      mBtn.addEventListener('click', function () {
+        toggleTapHighlighterMode();
+        if (typeof closeMobileTools === 'function') closeMobileTools();
+      });
+      mGrid.appendChild(mBtn);
+    }
+    if (mGrid && !$('#m-btn-hl-dash')) {
+      var mDash = document.createElement('button');
+      mDash.id = 'm-btn-hl-dash';
+      mDash.type = 'button';
+      mDash.className = 'sheet-tile';
+      mDash.textContent = '📑 형광펜 모아보기';
+      mDash.addEventListener('click', function () {
+        if (typeof closeMobileTools === 'function') closeMobileTools();
+        switchView('dash');
+        setTimeout(function () {
+          var card = $('#hl-review-card');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 90);
+      });
+      mGrid.appendChild(mDash);
+    }
+  }
+
+  function jumpToHighlight(hl) {
+    if (!hl) return;
+    var targetView = hl.view || 'reader';
+    if (targetView === 'reader' && !$('#view-reader')) targetView = 'written';
+    switchView(targetView);
+    setTimeout(function () {
+      var mark = $('mark.user-hl[data-hl-id="' + hl.id + '"]');
+      if (!mark) {
+        applySingleHighlightToDom(hl);
+        mark = $('mark.user-hl[data-hl-id="' + hl.id + '"]');
+      }
+      var el = mark || (hl.secId ? document.getElementById(hl.secId) : null);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('highlight-pulse');
+        void el.offsetWidth;
+        el.classList.add('highlight-pulse');
+      }
+    }, 80);
+  }
+
+  function mountHighlightDashboardCard(dashRoot) {
+    if (!dashRoot) return;
+    ensureTtsHlState();
+    var existing = $('#hl-review-card', dashRoot);
+    if (existing) existing.remove();
+
+    var allHls = state.highlights || [];
+    var cY = allHls.filter(function (h) { return h.color === 'yellow'; }).length;
+    var cP = allHls.filter(function (h) { return h.color === 'pink'; }).length;
+    var cG = allHls.filter(function (h) { return h.color === 'green'; }).length;
+
+    // Add compact Highlight KPI into .kpi-grid if not yet added
+    var kpiGrid = dashRoot.querySelector('.kpi-grid');
+    if (kpiGrid && !kpiGrid.querySelector('[data-kpi-hl]')) {
+      var kpi = document.createElement('div');
+      kpi.className = 'kpi-card';
+      kpi.setAttribute('data-kpi-hl', '1');
+      kpi.innerHTML =
+        '<span class="kpi-label">🖍️ 형광펜 하이라이트</span>' +
+        '<span class="kpi-val" style="color:var(--amber);">' + allHls.length + '개</span>' +
+        '<span class="kpi-sub">🟡' + cY + ' · 🩷' + cP + ' · 🟢' + cG + '</span>';
+      kpiGrid.appendChild(kpi);
+    }
+
+    var filtered = hlReviewFilter === 'all'
+      ? allHls
+      : allHls.filter(function (h) { return h.color === hlReviewFilter; });
+
+    // Group by section (secTitle) so user reads in structured study order!
+    var groups = [];
+    var groupMap = {};
+    filtered.forEach(function (h) {
+      var gKey = h.secId || h.secTitle || '기타';
+      if (!groupMap[gKey]) {
+        groupMap[gKey] = { secId: h.secId, title: h.secTitle || '단권노트 본문', items: [] };
+        groups.push(groupMap[gKey]);
+      }
+      groupMap[gKey].items.push(h);
+    });
+
+    var bodyHtml = '';
+    if (!filtered.length) {
+      bodyHtml =
+        '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;line-height:1.65;">' +
+          '🖍️ 아직 칠한 형광펜이 없습니다.<br>' +
+          '본문에서 중요한 단어나 문장을 <b>드래그</b>(또는 상단/모바일 도구 <b>🖍️ 형광펜 원터치 모드</b>)로 칠하면,<br>' +
+          '<b>단원명 · 소제목 · 앞뒤 전체 문장 문맥</b>이 함께 저장되어 여기서 5분 압축 회독 &amp; 빈칸 퀴즈로 복습할 수 있습니다!' +
+        '</div>';
+    } else {
+      bodyHtml = groups.map(function (g) {
+        var itemsHtml = g.items.map(function (h) {
+          var meta = HL_COLORS[h.color] || HL_COLORS.yellow;
+          var highlightedSpan = hlReviewCloze
+            ? '<span class="hl-cloze-mask" title="클릭해 가려진 핵심 구절 확인">' + escHtml(h.text) + '</span>'
+            : '<mark class="user-hl hl-' + h.color + '" style="cursor:default;">' + escHtml(h.text) + '</mark>';
+          return '<div class="hl-rev-item">' +
+            '<div class="hl-rev-meta">' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                '<span>' + meta.icon + ' <b>' + meta.label + '</b></span>' +
+                (h.subTitle ? '<span class="hl-rev-sub">' + escHtml(h.subTitle) + '</span>' : '') +
+              '</div>' +
+              '<div style="display:flex;gap:5px;">' +
+                '<button type="button" class="btn" data-hl-jump="' + h.id + '" style="padding:3px 8px;font-size:11.5px;">📍 원문</button>' +
+                '<button type="button" class="btn" data-hl-del="' + h.id + '" style="padding:3px 8px;font-size:11.5px;">🗑️</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="hl-rev-ctx">' + escHtml(h.prefix || '') + highlightedSpan + escHtml(h.suffix || '') + '</div>' +
+            (h.note ? '<div class="hl-rev-note">📝 ' + escHtml(h.note) + '</div>' : '') +
+          '</div>';
+        }).join('');
+        return '<div class="hl-group-box">' +
+          '<div class="hl-group-hdr"><span>📑 ' + escHtml(g.title) + '</span><span style="font-size:11.5px;color:var(--text-muted);">' + g.items.length + '건</span></div>' +
+          itemsHtml +
+        '</div>';
+      }).join('');
+    }
+
+    var card = document.createElement('div');
+    card.id = 'hl-review-card';
+    card.className = 'card';
+    card.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+        '<div>' +
+          '<h3 style="margin:0;">🖍️ 형광펜 5분 압축 회독 (' + allHls.length + '건)</h3>' +
+          '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">단어만 끊기지 않도록 단원·소제목·앞뒤 전체 문맥을 함께 보여줍니다.</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn ' + (hlReviewCloze ? 'btn-primary' : '') + '" id="hl-toggle-cloze" style="padding:6px 11px;font-size:12px;">' + (hlReviewCloze ? '📖 문맥 강조로 보기' : '🕶️ 칠한 부분 빈칸 퀴즈') + '</button>' +
+          '<button type="button" class="btn btn-success" id="hl-tts-play" style="padding:6px 11px;font-size:12px;" ' + (filtered.length ? '' : 'disabled') + '>🎧 형광펜 TTS 듣기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sub-tab-row" style="margin-bottom:12px;">' +
+        '<button type="button" class="toc-mini-btn ' + (hlReviewFilter === 'all' ? 'active' : '') + '" data-hlf="all" style="flex:0 0 auto;padding:5px 11px;">전체 (' + allHls.length + ')</button>' +
+        '<button type="button" class="toc-mini-btn ' + (hlReviewFilter === 'yellow' ? 'active' : '') + '" data-hlf="yellow" style="flex:0 0 auto;padding:5px 11px;">🟡 핵심 암기 (' + cY + ')</button>' +
+        '<button type="button" class="toc-mini-btn ' + (hlReviewFilter === 'pink' ? 'active' : '') + '" data-hlf="pink" style="flex:0 0 auto;padding:5px 11px;">🩷 함정·주의 (' + cP + ')</button>' +
+        '<button type="button" class="toc-mini-btn ' + (hlReviewFilter === 'green' ? 'active' : '') + '" data-hlf="green" style="flex:0 0 auto;padding:5px 11px;">🟢 실기·서술 (' + cG + ')</button>' +
+        (hlReviewCloze && filtered.length ? '<button type="button" class="toc-mini-btn" id="hl-cloze-reveal-all" style="flex:0 0 auto;padding:5px 10px;margin-left:auto;">👀 전체 정답 펼치기</button>' : '') +
+      '</div>' +
+      bodyHtml;
+
+    // Insert right before the backup card (last card in dashRoot)
+    var cards = dashRoot.querySelectorAll(':scope > .card');
+    if (cards.length >= 2) dashRoot.insertBefore(card, cards[cards.length - 1]);
+    else dashRoot.appendChild(card);
+
+    $$('[data-hlf]', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        hlReviewFilter = b.getAttribute('data-hlf');
+        mountHighlightDashboardCard(dashRoot);
+      });
+    });
+    $('#hl-toggle-cloze', card).addEventListener('click', function () {
+      hlReviewCloze = !hlReviewCloze;
+      mountHighlightDashboardCard(dashRoot);
+    });
+    var revAllBtn = $('#hl-cloze-reveal-all', card);
+    if (revAllBtn) {
+      revAllBtn.addEventListener('click', function () {
+        $$('.hl-cloze-mask', card).forEach(function (m) { m.classList.toggle('open'); });
+      });
+    }
+    $$('.hl-cloze-mask', card).forEach(function (m) {
+      m.addEventListener('click', function () { m.classList.toggle('open'); });
+    });
+    $('#hl-tts-play', card).addEventListener('click', function () {
+      startHighlightsAudioBook(filtered);
+    });
+    $$('[data-hl-jump]', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-hl-jump');
+        var found = state.highlights.filter(function (h) { return h.id === id; })[0];
+        jumpToHighlight(found);
+      });
+    });
+    $$('[data-hl-del]', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        deleteHighlightById(b.getAttribute('data-hl-del'));
+      });
+    });
+  }
+
+  /* -------------------- HOOK & BOOTSTRAP WIRING -------------------- */
+  function initTtsAndHighlighter() {
+    ensureTtsHlState();
+    ensureHighlightUi();
+    injectTapBannersAndButtons();
+    restoreAllHighlights();
+
+    if ('speechSynthesis' in window) {
+      refreshKoreanVoices();
+      try {
+        window.speechSynthesis.addEventListener('voiceschanged', function () {
+          refreshKoreanVoices();
+          var host = $('#flash-root') || $('#drill-root');
+          if (host && $('#tts-panel', host)) mountTtsPanelInto(host);
+        });
+      } catch (e) {}
+    }
+
+    // Wrap renderFlash / renderDrill / renderDashboard dynamically without breaking originals!
+    if (typeof renderFlash === 'function') {
+      var _origRenderFlash = renderFlash;
+      renderFlash = function () {
+        _origRenderFlash.apply(this, arguments);
+        mountTtsPanelInto($('#flash-root'));
+      };
+    }
+    if (typeof renderDrill === 'function') {
+      var _origRenderDrill = renderDrill;
+      renderDrill = function () {
+        _origRenderDrill.apply(this, arguments);
+        if (typeof drillMainTab === 'undefined' || drillMainTab === 'flash') {
+          mountTtsPanelInto($('#drill-root'));
+        }
+      };
+    }
+    if (typeof renderDashboard === 'function') {
+      var _origRenderDash = renderDashboard;
+      renderDashboard = function () {
+        _origRenderDash.apply(this, arguments);
+        ensureTtsHlState();
+        restoreAllHighlights();
+        mountHighlightDashboardCard($('#dash-root'));
+      };
+    }
+
+    // Selection listeners (PC mouseup + Mobile selectionchange debounce)
+    var selTimer = null;
+    document.addEventListener('mouseup', function (e) {
+      if (selBarEl && selBarEl.contains(e.target)) return;
+      clearTimeout(selTimer);
+      selTimer = setTimeout(handleSelectionChange, 40);
+    });
+    document.addEventListener('selectionchange', function () {
+      if (hlTapActive) return;
+      clearTimeout(selTimer);
+      selTimer = setTimeout(handleSelectionChange, 220);
+    });
+
+    // Click existing <mark.user-hl> to edit, or Tap-to-highlight sentence when hlTapActive
+    document.addEventListener('click', function (e) {
+      var mark = e.target.closest ? e.target.closest('mark.user-hl') : null;
+      if (mark && mark.closest('article.reader-canvas')) {
+        e.stopPropagation();
+        hideSelBar();
+        openEditPopForMark(mark);
+        return;
+      }
+      if (editPopEl && !editPopEl.contains(e.target)) hideEditPop();
+      if (selBarEl && !selBarEl.contains(e.target)) {
+        var sel = window.getSelection();
+        if (!sel || sel.isCollapsed) hideSelBar();
+      }
+
+      if (hlTapActive && e.target.closest) {
+        var canvas = e.target.closest('article.reader-canvas');
+        if (!canvas || !isBlockHighlightable(e.target)) return;
+        if (e.target.closest('button, a, input, textarea, .quiz-choices, .g-tip')) return;
+        var blk = e.target.closest('p, li, td, .formula-box, .glossary-item');
+        if (!blk || !isBlockHighlightable(blk)) return;
+        e.preventDefault();
+        var r = document.createRange();
+        r.selectNodeContents(blk);
+        createHighlightFromRange(r, hlTapColor);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        hideSelBar();
+        hideEditPop();
+      }
+    });
+
+    // Re-sync highlights after JSON backup import or reset
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'import-json-file') {
+        setTimeout(function () {
+          ensureTtsHlState();
+          restoreAllHighlights();
+        }, 350);
+      }
+    });
+
+    // Expose tiny test/debug hook for QA verification (safe & read-only friendly)
+    window.__TTS_HL__ = {
+      normalizeForSpeech: normalizeForSpeech,
+      getVoices: refreshKoreanVoices,
+      startFlash: startFlashAudioBook,
+      startHighlights: startHighlightsAudioBook,
+      stop: stopTts,
+      getState: function () { return { highlights: state.highlights, ttsPrefs: state.ttsPrefs, playing: ttsRuntime.playing, mode: ttsRuntime.mode }; },
+      createHighlightFromRange: createHighlightFromRange,
+      toggleTapMode: toggleTapHighlighterMode,
+      restoreAllHighlights: restoreAllHighlights
+    };
+  }
+
+  // Call right after existing init() has completed
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(initTtsAndHighlighter, 20); });
+  } else {
+    setTimeout(initTtsAndHighlighter, 20);
+  }
+  /* === TTS_HIGHLIGHTER_V1_JS_END === */
 
   /* === 3-Cert Hub Quick Switcher Popover === */
   (function initCertSwitcher() {
